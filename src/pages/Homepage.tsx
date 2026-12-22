@@ -1,18 +1,18 @@
-
+import React from "react";
 import Hero from "../components/Hero";
-import HomeCards from '../components/HomeCards';
+import HomeCards from "../components/HomeCards";
 import JobsListing from "../components/JobsListing";
 import ViewAllJobs from "../components/ViewAllJobs";
 
-const Homepage = () => {
+const Homepage: React.FC = () => {
   return (
-   <>
-   <Hero />
-   <HomeCards />
-   <JobsListing isHome = {true} />
-   <ViewAllJobs />
-   </>
+    <>
+      <Hero />
+      <HomeCards />
+      <JobsListing isHome />
+      <ViewAllJobs />
+    </>
   );
 };
 
-export default Homepage
+export default Homepage;

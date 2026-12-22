@@ -1,131 +1,112 @@
 import { useState, useEffect, useCallback } from "react";
-import { Job, SearchFilters } from "../types";
+import { Job, JobFormData, SearchFilters } from "../types";
+import {
+  getJobs,
+  createJob,
+  updateJob as updateJobQuery,
+  deleteJob as deleteJobQuery,
+} from "../lib/queries";
+
+interface UseJobsOptions {
+  filters?: Partial<SearchFilters>;
+  limit?: number;
+}
 
 interface UseJobsReturn {
   jobs: Job[];
   loading: boolean;
   error: string | null;
-  fetchJobs: (filters?: SearchFilters) => Promise<void>;
-  addJob: (job: Omit<Job, "id">) => Promise<void>;
-  updateJob: (id: string, job: Partial<Job>) => Promise<void>;
+  refetch: () => Promise<void>;
+  addJob: (job: JobFormData) => Promise<Job>;
+  updateJob: (id: string, job: JobFormData) => Promise<Job>;
   deleteJob: (id: string) => Promise<void>;
 }
 
-export const useJobs = (): UseJobsReturn => {
+export const useJobs = (options: UseJobsOptions = {}): UseJobsReturn => {
+  const { filters, limit } = options;
+  const search = filters?.search ?? "";
+  const type = filters?.type ?? "";
+  const location = filters?.location ?? "";
+  const salary = filters?.salary ?? "";
+
   const [jobs, setJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchJobs = useCallback(async (filters?: SearchFilters) => {
+  const fetchJobs = useCallback(async () => {
     setLoading(true);
     setError(null);
 
     try {
-      let url = "/api/jobs";
-      const params = new URLSearchParams();
-
-      if (filters) {
-        if (filters.search) params.append("q", filters.search);
-        if (filters.type) params.append("type", filters.type);
-        if (filters.location) params.append("location", filters.location);
-        if (filters.salary) params.append("salary", filters.salary);
-      }
-
-      if (params.toString()) {
-        url += `?${params.toString()}`;
-      }
-
-      const response = await fetch(url);
-      if (!response.ok) {
-        throw new Error("Failed to fetch jobs");
-      }
-
-      const data = await response.json();
+      const data = await getJobs({
+        filters: { search, type, location, salary },
+        limit,
+      });
       setJobs(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "An error occurred");
+      setError(
+        err instanceof Error ? err.message : "Failed to load job listings"
+      );
     } finally {
       setLoading(false);
     }
-  }, []);
-
-  const addJob = useCallback(
-    async (job: Omit<Job, "id">) => {
-      try {
-        const response = await fetch("/api/jobs", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(job),
-        });
-
-        if (!response.ok) {
-          throw new Error("Failed to add job");
-        }
-
-        await fetchJobs(); // Refresh the jobs list
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to add job");
-        throw err;
-      }
-    },
-    [fetchJobs]
-  );
-
-  const updateJob = useCallback(
-    async (id: string, job: Partial<Job>) => {
-      try {
-        const response = await fetch(`/api/jobs/${id}`, {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(job),
-        });
-
-        if (!response.ok) {
-          throw new Error("Failed to update job");
-        }
-
-        await fetchJobs(); // Refresh the jobs list
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to update job");
-        throw err;
-      }
-    },
-    [fetchJobs]
-  );
-
-  const deleteJob = useCallback(
-    async (id: string) => {
-      try {
-        const response = await fetch(`/api/jobs/${id}`, {
-          method: "DELETE",
-        });
-
-        if (!response.ok) {
-          throw new Error("Failed to delete job");
-        }
-
-        await fetchJobs(); // Refresh the jobs list
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to delete job");
-        throw err;
-      }
-    },
-    [fetchJobs]
-  );
+  }, [search, type, location, salary, limit]);
 
   useEffect(() => {
-    fetchJobs();
-  }, [fetchJobs]);
+    let active = true;
+
+    const load = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const data = await getJobs({
+          filters: { search, type, location, salary },
+          limit,
+        });
+        if (active) {
+          setJobs(data);
+        }
+      } catch (err) {
+        if (active) {
+          setError(
+            err instanceof Error ? err.message : "Failed to load job listings"
+          );
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    };
+
+    load();
+    return () => {
+      active = false;
+    };
+  }, [search, type, location, salary, limit]);
+
+  const addJob = useCallback(async (job: JobFormData) => {
+    const created = await createJob(job);
+    setJobs((prev) => [created, ...prev]);
+    return created;
+  }, []);
+
+  const updateJob = useCallback(async (id: string, job: JobFormData) => {
+    const updated = await updateJobQuery(id, job);
+    setJobs((prev) => prev.map((item) => (item._id === id ? updated : item)));
+    return updated;
+  }, []);
+
+  const deleteJob = useCallback(async (id: string) => {
+    await deleteJobQuery(id);
+    setJobs((prev) => prev.filter((item) => item._id !== id));
+  }, []);
 
   return {
     jobs,
     loading,
     error,
-    fetchJobs,
+    refetch: fetchJobs,
     addJob,
     updateJob,
     deleteJob,

@@ -1,4 +1,5 @@
 export interface Company {
+  _id?: string;
   name: string;
   description: string;
   contactEmail: string;
@@ -6,18 +7,13 @@ export interface Company {
 }
 
 export interface Job {
-  _id?: string;
-  title?: string;
-  type?: string;
-  location?: string;
-  description?: string;
-  salary?: string;
-  company: {
-    name?: string;
-    description?: string;
-    contactEmail?: string;
-    contactPhone?: string;
-  };
+  _id: string;
+  title: string;
+  type: string;
+  location: string;
+  description: string;
+  salary: string;
+  company?: Company | null;
 }
 
 export interface JobFormData {
@@ -27,6 +23,7 @@ export interface JobFormData {
   description: string;
   salary: string;
   company: {
+    _id?: string;
     name: string;
     description: string;
     contactEmail: string;
@@ -39,10 +36,4 @@ export interface SearchFilters {
   type: string;
   location: string;
   salary: string;
-}
-
-export interface ApiResponse<T> {
-  data: T;
-  message?: string;
-  error?: string;
 }

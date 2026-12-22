@@ -1,8 +1,13 @@
-const jobLoader = async ({ params }) => {
+import { LoaderFunctionArgs } from "react-router-dom";
+import { getJobById } from "../lib/queries";
+import { Job } from "../types";
+
+const jobLoader = async ({ params }: LoaderFunctionArgs): Promise<Job | null> => {
   const { id } = params;
-  const res = await fetch(`/api/jobs/${id}`);
-  const data = await res.json();
-  return data;
+  if (!id) {
+    return null;
+  }
+  return getJobById(id);
 };
 
 export default jobLoader;

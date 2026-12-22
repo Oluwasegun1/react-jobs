@@ -15,56 +15,30 @@ import JobPage from "./pages/JobPage";
 import AddJobPage from "./pages/AddJobPage";
 import EditJob from "./pages/EditJob";
 import ErrorBoundary from "./components/ErrorBoundary";
-import { Job } from "./types";
 import jobLoader from "./pages/jobLoader";
 
+const router = createBrowserRouter(
+  createRoutesFromElements(
+    <Route path="/" element={<MainLayout />}>
+      <Route index element={<Homepage />} />
+      <Route path="/jobs" element={<JobsPage />} />
+      <Route path="/add-job" element={<AddJobPage />} />
+      <Route path="/edit-job/:id" element={<EditJob />} loader={jobLoader} />
+      <Route path="/jobs/:id" element={<JobPage />} loader={jobLoader} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Route>
+  )
+);
+
 const App: React.FC = () => {
-  // Delete Job
-
-  // Update Job
-  const updateJob = async (job: Job) => {
-    try {
-      await fetch(`/api/jobs/${job._id}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(job),
-      });
-      // Handle response as needed
-    } catch (error) {
-      console.error("Error updating job:", error);
-    }
-  };
-
-  // Create router and routes
-  const router = createBrowserRouter(
-    createRoutesFromElements(
-      <Route path="/" element={<MainLayout />}>
-        <Route index element={<Homepage />} />
-        <Route path="/jobs" element={<JobsPage />} />
-        <Route path="/add-job" element={<AddJobPage />} />
-        <Route
-          path="/edit-job/:id"
-          element={<EditJob updateJobSubmit={updateJob} />}
-          loader={jobLoader}
-        />
-        <Route path="/jobs/:id" element={<JobPage />} loader={jobLoader} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    )
-  );
-
   return (
     <ErrorBoundary>
       <RouterProvider router={router} />
       <ToastContainer
         position="top-right"
-        autoClose={5000}
-        hideProgressBar={false}
-        newestOnTop={false}
+        autoClose={4000}
+        newestOnTop
         closeOnClick
-        rtl={false}
         pauseOnFocusLoss
         draggable
         pauseOnHover

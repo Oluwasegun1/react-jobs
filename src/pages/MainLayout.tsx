@@ -1,15 +1,17 @@
-import {Outlet} from 'react-router-dom'
-import { ToastContainer } from 'react-toastify'
-import Navbar from '../components/Navbar'
-import 'react-toastify/dist/ReactToastify.css';
+import React from "react";
+import { Outlet } from "react-router-dom";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
-const MainLayout = () => {
+const MainLayout: React.FC = () => {
   return (
-    <>
-    <Navbar />
-    <Outlet />
-    <ToastContainer />
-    </>
+    <div className="flex min-h-screen flex-col bg-slate-50">
+      <Navbar />
+      <main className="flex-1">
+        <Outlet />
+      </main>
+      <Footer />
+    </div>
   );
 };
 

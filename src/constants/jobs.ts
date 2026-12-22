@@ -1,0 +1,21 @@
+export const JOB_TYPES = [
+  "Full-Time",
+  "Part-Time",
+  "Remote",
+  "Contract",
+  "Internship",
+] as const;
+
+export const SALARY_RANGES = [
+  "Under $50K",
+  "$50K - $60K",
+  "$60K - $70K",
+  "$70K - $80K",
+  "$80K - $90K",
+  "$90K - $100K",
+  "$100K - $125K",
+  "$125K - $150K",
+  "$150K - $175K",
+  "$175K - $200K",
+  "Over $200K",
+] as const;

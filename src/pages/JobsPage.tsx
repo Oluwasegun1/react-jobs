@@ -16,18 +16,19 @@ const JobsPage: React.FC = () => {
   }, []);
 
   return (
-    <section className="bg-gray-50 min-h-screen">
-      <div className="container mx-auto px-4 py-8">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2 text-center">
-            Find Your Dream Job
+    <section className="bg-slate-50 py-10 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-8 text-center">
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            Browse React Jobs
           </h1>
-          <p className="text-gray-600 text-center text-lg">
-            Browse through our curated list of React development opportunities
+          <p className="mt-2 text-base text-slate-600">
+            Search and filter open React engineering roles across teams
+            worldwide
           </p>
         </div>
 
-        <SearchFilters onFiltersChange={handleFiltersChange} className="mb-8" />
+        <SearchFilters onFiltersChange={handleFiltersChange} className="mb-10" />
 
         <JobsListing filters={filters} />
       </div>

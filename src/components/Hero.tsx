@@ -1,5 +1,5 @@
 import React from "react";
-import { FaRocket, FaSearch, FaUsers } from "react-icons/fa";
+import { FaArrowRight, FaPlus, FaSearch } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
 interface HeroProps {
@@ -8,57 +8,78 @@ interface HeroProps {
 }
 
 const Hero: React.FC<HeroProps> = ({
-  title = "Find Your Dream React Job",
-  subtitle = "Discover amazing opportunities with top companies worldwide",
+  title = "Find Your Next React Role",
+  subtitle = "Discover curated React, TypeScript, and front-end engineering roles at teams building modern products.",
 }) => {
   return (
-    <section className="relative bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-800 py-20 mb-4 overflow-hidden">
-      <div className="absolute inset-0 bg-black opacity-10"></div>
+    <section className="relative overflow-hidden bg-gradient-to-br from-indigo-700 via-indigo-600 to-violet-700 py-20 sm:py-24">
+      {/* Subtle decorative glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 h-96 w-[44rem] -translate-x-1/2 rounded-full bg-white/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 right-0 h-64 w-64 rounded-full bg-violet-400/20 blur-3xl"
+      />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <div className="mb-8">
-            <FaRocket className="mx-auto h-16 w-16 text-white mb-6 animate-bounce" />
-            <h1 className="text-4xl font-extrabold text-white sm:text-5xl md:text-6xl lg:text-7xl mb-6">
-              {title}
-            </h1>
-            <p className="text-xl text-indigo-100 max-w-3xl mx-auto leading-relaxed">
-              {subtitle}
-            </p>
-          </div>
+      <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+        <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-indigo-50 backdrop-blur-sm">
+          React Developer Job Board
+        </span>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-            <Link
-              to="/jobs"
-              className="inline-flex items-center gap-2 bg-white text-indigo-600 px-8 py-4 rounded-lg font-semibold hover:bg-indigo-50 transition-all duration-200 transform hover:scale-105 shadow-lg"
-            >
-              <FaSearch />
-              Browse Jobs
-            </Link>
-            <Link
-              to="/add-job"
-              className="inline-flex items-center gap-2 bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-indigo-600 transition-all duration-200 transform hover:scale-105"
-            >
-              <FaUsers />
-              Post a Job
-            </Link>
-          </div>
+        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          {title}
+        </h1>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-2">500+</div>
-              <div className="text-indigo-200">Active Jobs</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-2">100+</div>
-              <div className="text-indigo-200">Companies</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-white mb-2">10K+</div>
-              <div className="text-indigo-200">Developers</div>
-            </div>
-          </div>
+        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-indigo-100 sm:text-lg">
+          {subtitle}
+        </p>
+
+        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+          <Link
+            to="/jobs"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm font-semibold text-indigo-700 shadow-lg shadow-indigo-900/20 transition hover:bg-indigo-50 sm:w-auto"
+          >
+            <FaSearch className="h-3.5 w-3.5" />
+            Browse Jobs
+            <FaArrowRight className="h-3.5 w-3.5" />
+          </Link>
+          <Link
+            to="/add-job"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20 sm:w-auto"
+          >
+            <FaPlus className="h-3.5 w-3.5" />
+            Post a Job
+          </Link>
         </div>
+
+        <dl className="mx-auto mt-14 grid max-w-2xl grid-cols-3 gap-6 border-t border-white/15 pt-8">
+          <div>
+            <dt className="text-xs font-medium uppercase tracking-wide text-indigo-200">
+              Roles
+            </dt>
+            <dd className="mt-1 text-2xl font-bold text-white sm:text-3xl">
+              Curated
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs font-medium uppercase tracking-wide text-indigo-200">
+              Access
+            </dt>
+            <dd className="mt-1 text-2xl font-bold text-white sm:text-3xl">
+              Free
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs font-medium uppercase tracking-wide text-indigo-200">
+              Stack
+            </dt>
+            <dd className="mt-1 text-2xl font-bold text-white sm:text-3xl">
+              React
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
   );

@@ -1,6 +1,5 @@
 import { Component, ErrorInfo, ReactNode } from "react";
 import { FaExclamationTriangle, FaHome } from "react-icons/fa";
-import { Link } from "react-router-dom";
 
 interface Props {
   children: ReactNode;
@@ -32,44 +31,45 @@ class ErrorBoundary extends Component<Props, State> {
       }
 
       return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50">
-          <div className="max-w-md w-full bg-white rounded-lg shadow-lg p-8 text-center">
-            <div className="mb-6">
-              <FaExclamationTriangle className="mx-auto h-16 w-16 text-red-500" />
+        <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
+          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-red-600">
+              <FaExclamationTriangle className="h-7 w-7" />
             </div>
 
-            <h1 className="text-2xl font-bold text-gray-900 mb-4">
-              Oops! Something went wrong
+            <h1 className="text-2xl font-bold text-slate-900">
+              Something went wrong
             </h1>
 
-            <p className="text-gray-600 mb-6">
-              We're sorry, but something unexpected happened. Please try
-              refreshing the page or go back to the homepage.
+            <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+              An unexpected error occurred. Try refreshing the page or returning
+              to the homepage.
             </p>
 
-            <div className="space-y-3">
+            <div className="mt-6 space-y-2.5">
               <button
+                type="button"
                 onClick={() => window.location.reload()}
-                className="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition-colors"
+                className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
               >
                 Refresh Page
               </button>
 
-              <Link
-                to="/"
-                className="inline-flex items-center justify-center w-full bg-gray-100 text-gray-700 py-2 px-4 rounded-md hover:bg-gray-200 transition-colors"
+              <a
+                href="/"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
               >
-                <FaHome className="mr-2" />
+                <FaHome className="h-4 w-4" />
                 Go to Homepage
-              </Link>
+              </a>
             </div>
 
-            {process.env.NODE_ENV === "development" && this.state.error && (
+            {import.meta.env.DEV && this.state.error && (
               <details className="mt-6 text-left">
-                <summary className="cursor-pointer text-sm text-gray-500 hover:text-gray-700">
+                <summary className="cursor-pointer text-xs font-medium text-slate-500 hover:text-slate-700">
                   Error Details (Development)
                 </summary>
-                <pre className="mt-2 text-xs text-red-600 bg-red-50 p-3 rounded overflow-auto">
+                <pre className="mt-2 overflow-auto rounded-lg bg-red-50 p-3 text-xs text-red-700">
                   {this.state.error.stack}
                 </pre>
               </details>

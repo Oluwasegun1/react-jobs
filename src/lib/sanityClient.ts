@@ -1,13 +1,16 @@
-// lib/sanityClient.ts
 import { createClient } from "@sanity/client";
 
-export const client = createClient({
-  projectId: "drrxiqbx",
-  dataset: "production",
-  apiVersion: "2025-07-08",
-  useCdn: false,
-  token:
-    "sktKODknhJKf9UzzgzCTfFq3pyn7Yoy5ZH18M7DRzZ1wlCforacGIolWv7jODMJULQIlAjnHdblofeIWCu9Fh669wbocNiJOJDS3xyINPXM94rReQqfvfIJW63ituZkAyYC6a8IPn31TZEusuBVNbftUtQL7S7l2oBAppyHgApPmXpYzhjBK",
+const projectId = import.meta.env.VITE_SANITY_PROJECT_ID || "drrxiqbx";
+const dataset = import.meta.env.VITE_SANITY_DATASET || "production";
+const apiVersion = import.meta.env.VITE_SANITY_API_VERSION || "2025-07-08";
+const token = import.meta.env.VITE_SANITY_API_TOKEN || undefined;
 
-  // import.meta.env.VITE_SANITY_API_TOKEN, // ✅ Correct placement
+export const client = createClient({
+  projectId,
+  dataset,
+  apiVersion,
+  useCdn: false,
+  token,
 });
+
+export const hasWriteAccess = Boolean(token);
